@@ -5,7 +5,7 @@
     --dark: #101010;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -40,21 +40,20 @@ h3 {
     width: 100%;
     height: 100%;
     background-color: var(--light);
-    will-change: background-color;
 }
 
-.hero, .outro {
+.hero {
     position: relative;
     width: 100%;
     height: 100%;
     padding: 2rem;
-    display: flex; /* Added for alignment to work */
-    align-items: center; /* Fixed property name */
-    justify-content: center; /* Added for text-align consistency */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
-.hero h1, .outro h1 {
+.hero h1 {
     width: 75%;
     margin: 0 auto;
 }
@@ -62,7 +61,40 @@ h3 {
 .outro {
     background-color: var(--dark);
     color: var(--light);
+    position: relative;
+    display: block;
+    /* Changed from flex to block for vertical stacking */
 }
+
+.outro h1 {
+    width: 75%;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.outro-content {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    padding: 2rem;
+}
+
+.outro-slide {
+    width: 100%;
+    display: flex;
+    gap: 3rem;
+    padding: 4rem;
+    align-items: center;
+}
+
 
 .marquee {
     position: relative;
@@ -100,54 +132,57 @@ h3 {
     aspect-ratio: 5/3;
 }
 
+/* Horizontal Scroll Section */
 .horizontal-scroll {
     position: relative;
     width: 100%;
     height: 100svh;
-    overflow: hidden; /* Fixed typo: hiddden */
+    overflow: hidden;
+    background-color: var(--dark);
 }
 
-.horizontal-scroll-wrapper {
+.horizontal-content {
     position: relative;
-    width: 300%;
-    height: 100svh;
+    width: 200%;
+    height: 100%;
     display: flex;
     will-change: transform;
 }
 
 .horizontal-slide {
-    flex: 1; /* Fixed typo: felx */
+    width: 100vw;
     height: 100%;
+    flex-shrink: 0;
     display: flex;
-    gap: 2rem;
-    padding: 2rem;
-}
-
-.horizontal-slide:not(.horizontal-spacer) {
+    gap: 3rem;
+    padding: 4rem;
     background-color: var(--dark);
     color: var(--light);
 }
 
-.horizontal-slide .col:nth-child(1) {
-    flex: 3;
-}
-
-.horizontal-slide .col:nth-child(2) {
-    flex: 2;
-}
-
-.horizontal-scroll .col {
+.slide-col {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.horizontal-slide .col h3, .horizontal-slide .col img {
-    width: 75%;
+.text-col {
+    flex: 3;
 }
 
-.horizontal-slide .col img {
-    height: 75%;
+.image-col {
+    flex: 2;
+}
+
+.text-col h3 {
+    width: 80%;
+    max-width: 900px;
+}
+
+.image-col img {
+    width: 80%;
+    height: 70%;
+    object-fit: cover;
 }
 
 @media (max-width: 1000px) {
@@ -160,7 +195,8 @@ h3 {
         font-size: 1.5rem;
     }
 
-    .hero h1, .outro h1 {
+    .hero h1,
+    .outro h1 {
         width: 100%;
     }
 
@@ -169,21 +205,21 @@ h3 {
     }
 
     .horizontal-slide {
-        padding: 4rem;
+        padding: 2rem;
         flex-direction: column-reverse;
         gap: 2rem;
     }
 
-    .horizontal-slide .col:nth-child(1) {
-        align-items: flex-start; /* Fixed typo: felx-start */
+    .text-col {
+        align-items: flex-start;
     }
 
-    .horizontal-slide .col h3 {
+    .text-col h3 {
         width: 100%;
     }
 
-    .horizontal-slide .col img {
+    .image-col img {
         width: 100%;
-        height: 100%;
+        height: auto;
     }
 }
